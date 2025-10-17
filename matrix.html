@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Airwave Automator - Matrix Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="brand-wrap">
+    <div class="brand-logo"><img src="assets/logo.png" alt="Airwave Automator" /></div>
+            <h1>Airwave Automator - Chat</h1>
+  </div>
+  <div style="margin-left:auto;display:flex;gap:8px">
+    <button id="toRadio" class="secondary">Radio</button>
+    <button id="toOptions">Options</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="card">
+            <h3>Chat</h3>
+    <div id="matrixStatus" class="status" style="margin-bottom: 16px;"></div>
+    
+    <div class="grid2">
+      <div>
+        <h4>Rooms</h4>
+        <div id="currentRoom" class="current-room" style="margin-bottom: 8px; padding: 8px; background: var(--surface-light); border-radius: 4px; font-size: 12px; color: var(--text-muted);">
+          No room selected
+        </div>
+        <div class="list" id="rooms"></div>
+      </div>
+      <div>
+        <h4>Chat</h4>
+        <div class="timeline" id="timeline" style="height: 300px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; padding: 8px; background: var(--surface); margin-bottom: 8px;">
+          <div style="color: var(--text-muted); text-align: center; padding: 20px;">Select a room to start chatting</div>
+        </div>
+        <div class="controls" style="margin-top:10px">
+          <input id="msg" placeholder="Type your message..." style="flex:1" />
+          <button id="sendBtn">Send</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  
+  <!-- Invisible global audio element -->
+  <audio id="globalAudio" style="display: none;"></audio>
+  
+  <script src="third_party/matrix/browser-matrix.min.js"></script>
+  <script src="matrix.js"></script>
+</body>
+</html>

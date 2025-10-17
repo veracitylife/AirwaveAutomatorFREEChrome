@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Airwave Automator - Radio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="brand-wrap">
+    <div class="brand-logo"><img src="assets/logo.png" alt="Airwave Automator" /></div>
+    <h1>Airwave Automator - Radio</h1>
+  </div>
+  <div style="margin-left:auto;display:flex;gap:8px">
+            <button id="toMatrix" class="secondary">Chat</button>
+    <button id="toOptions">Options</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="card controls">
+    <label>Stream</label>
+    <select id="streamSelect"></select>
+    <button id="playBtn">Play</button>
+    <button id="stopBtn" class="secondary">Stop</button>
+    <label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+  </section>
+
+  <section class="card">
+    <canvas id="viz" width="720" height="160"></canvas>
+    <div class="controls" style="margin-top:8px">
+      <div><strong>Now playing:</strong> <span id="npTitle">-</span></div>
+      <div class="sonic-art"><img id="npArt" alt="art" /></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>SonicPanel Information</h3>
+    <div id="sonicInfo">
+      <div><strong>Title:</strong> <span id="sonic_title">-</span></div>
+      <div><strong>Listeners:</strong> <span id="sonic_listeners">-</span></div>
+      <div><strong>DJ:</strong> <span id="sonic_dj">-</span></div>
+      <div><strong>History:</strong> <span id="sonic_history">-</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Stream Rotation</h3>
+    <label><input id="rotateToggle" type="checkbox"> Enable stream rotation</label>
+    <label>Rotation interval (minutes): <input id="rotateMinutes" type="number" value="10" min="1" max="60"></label>
+  </section>
+</main>
+
+<audio id="player" crossorigin="anonymous"></audio>
+<script src="third_party/sonic-widget.min.js"></script>
+<script src="radio.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Airwave Automator – Radio Sidebar</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header>
+    <div class="brand-wrap">
+      <div class="brand-logo"><canvas id="brandCanvas" width="72" height="72"></canvas></div>
+      <h1>Airwave Automator</h1>
+    </div>
+    <div class="header-actions">
+      <button id="debugToggle" class="secondary" style="font-size: 12px;">Debug Audio</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Tab Navigation -->
+    <div class="card" style="padding: 8px;">
+      <div style="display: flex; gap: 8px;">
+        <button id="playerTab" class="tab-button active">Player</button>
+        <button id="matrixTab" class="tab-button secondary">Matrix</button>
+      </div>
+    </div>
+
+    <!-- Player Tab Content -->
+    <div id="playerContent" class="tab-content">
+      <section class="card controls">
+        <label>Stream:</label>
+        <select id="streamSelect" title="Select radio stream"></select>
+        <button id="playBtn">Play</button>
+        <button id="stopBtn" class="secondary">Stop</button>
+        <button id="testBtn" class="secondary">Test</button>
+        <button id="testMetaBtn" class="secondary" style="font-size: 12px;">Test Meta</button>
+        <button id="forceUnmuteBtn" class="secondary" style="font-size: 12px;">Force Unmute</button>
+        <label><input id="rotateToggle" type="checkbox"> Rotate</label>
+        <label>Every <input id="rotateMinutes" type="number" min="1" value="10" style="width:70px;"> min</label>
+        <button id="addStreamBtn" class="secondary">Add Stream</button>
+      </section>
+
+      <section class="card">
+        <canvas id="viz" width="720" height="160"></canvas>
+        <div class="small">Audio visualizer</div>
+      </section>
+
+      <section class="card" id="np">
+        <div class="art">
+          <img id="sonic_art" alt="Cover art" style="display: none;"/>
+          <div class="small" style="color: var(--muted);">No art</div>
+        </div>
+        <div>
+          <div><strong>Now playing:</strong> <span id="sonic_title">—</span></div>
+          <div><strong>Stream:</strong> <span id="current_stream">—</span></div>
+          <div id="bufferingStatus" class="small" style="color: var(--accent); display: none;">
+            <span id="bufferingText">Buffering...</span>
+          </div>
+          <div class="small" style="margin-top:8px;"><strong>Recent tracks:</strong></div>
+          <div id="sonic_history" class="small" style="max-height:120px; overflow:auto;"></div>
+        </div>
+      </section>
+
+      <!-- Debug Audio Section -->
+      <section id="debugSection" class="card" style="display: none;">
+        <h3>Debug Audio</h3>
+        <audio id="debugAudio" controls style="width: 100%;"></audio>
+        <div class="small">Direct audio element for debugging</div>
+        
+        <h4>Debug Info</h4>
+        <div id="debugInfo" class="small" style="background: #0e141c; padding: 8px; border-radius: 4px; font-family: monospace; max-height: 200px; overflow-y: auto;">
+          <div>Visualizer bins: <span id="debugVizBins">0</span></div>
+          <div>Current stream: <span id="debugCurrentStream">—</span></div>
+          <div>Now playing: <span id="debugNowPlaying">—</span></div>
+          <div>Album art: <span id="debugAlbumArt">—</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Matrix Tab Content -->
+    <div id="matrixContent" class="tab-content" style="display: none;">
+      <section class="card controls">
+        <label>Homeserver</label>
+        <select id="hsSelect" style="width:100%">
+          <option value="">Select a homeserver...</option>
+          <option value="https://matrix-client.matrix.org">matrix.org (Official)</option>
+          <option value="https://matrix.tchncs.de">tchncs.de</option>
+          <option value="https://matrix.envs.net">envs.net</option>
+          <option value="https://matrix.g24.at">g24.at</option>
+          <option value="https://matrix.gemeinsam.jetzt">gemeinsam.jetzt</option>
+          <option value="https://matrix.glasgow.social">glasgow.social</option>
+          <option value="https://matrix.gnulinux.club">gnulinux.club</option>
+          <option value="https://matrix.grin.hu">grin.hu</option>
+          <option value="https://matrix.hot-chilli.im">hot-chilli.im</option>
+          <option value="https://matrix.imagisphe.re">imagisphe.re</option>
+        </select>
+        <input id="hs" placeholder="Or enter custom homeserver URL" style="width:100%" />
+        <input id="user" placeholder="@user:server" />
+        <input id="pass" type="password" placeholder="password" />
+        <button id="loginBtn">Login</button>
+        <button id="logoutBtn" class="secondary" style="display:none">Logout</button>
+      </section>
+
+      <section class="card grid2">
+        <div class="list" id="rooms"></div>
+        <div>
+          <div class="timeline" id="timeline"></div>
+          <div class="controls" style="margin-top:10px">
+            <input id="msg" placeholder="message" style="flex:1" />
+            <button id="sendBtn">Send</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="third_party/matrix/browser-matrix.min.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

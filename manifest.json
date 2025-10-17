@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Airwave Automator Free",
+  "version": "1.0.26",
+  "description": "Radio streaming player with Matrix chat integration for Disruptarian Radio",
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "background": { 
+    "service_worker": "background.js"
+  },
+  "side_panel": { 
+    "default_path": "radio.html" 
+  },
+  "action": { 
+    "default_popup": "popup.html",
+    "default_title": "Airwave Automator Free" 
+  },
+  "options_page": "options.html",
+  "icons": { 
+    "16": "assets/logo.png", 
+    "48": "assets/logo.png", 
+    "128": "assets/logo.png" 
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: https://*; connect-src 'self' https://* http://* wss://* ws://*;"
+  }
+}

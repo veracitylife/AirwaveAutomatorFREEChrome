@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Airwave Automator - Options</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="brand-wrap">
+    <div class="brand-logo"><img src="assets/logo.png" alt="Airwave Automator" /></div>
+    <h1>Airwave Automator - Options</h1>
+  </div>
+</header>
+<main class="page">
+  <section class="card">
+    <h3>Stream Configuration</h3>
+    <p class="controls">Add up to 5 streams. If API URL is blank, we call https://&lt;host&gt;/cp/get_info.php?p=&lt;port&gt;.</p>
+    <div id="rows"></div>
+    <button id="add">Add Stream</button>
+    <button id="save">Save All</button>
+  </section>
+  
+  <section class="card">
+    <h3>Matrix Chat Configuration</h3>
+    <div class="controls">
+      <label>Homeserver</label>
+      <select id="matrixHsSelect" style="width:100%">
+        <option value="">Select a homeserver...</option>
+        <option value="https://matrix-client.matrix.org">matrix.org (Official)</option>
+        <option value="https://matrix.tchncs.de">tchncs.de</option>
+        <option value="https://matrix.envs.net">envs.net</option>
+        <option value="https://matrix.g24.at">g24.at</option>
+        <option value="https://matrix.gemeinsam.jetzt">gemeinsam.jetzt</option>
+        <option value="https://matrix.glasgow.social">glasgow.social</option>
+        <option value="https://matrix.gnulinux.club">gnulinux.club</option>
+        <option value="https://matrix.grin.hu">grin.hu</option>
+        <option value="https://matrix.hot-chilli.im">hot-chilli.im</option>
+        <option value="https://matrix.imagisphe.re">imagisphe.re</option>
+      </select>
+      <input id="matrixHs" placeholder="Or enter custom homeserver URL" style="width:100%" />
+      <input id="matrixUser" placeholder="@user:server" />
+      <input id="matrixPass" type="password" placeholder="password" />
+      <button id="matrixLoginBtn">Login to Matrix</button>
+      <button id="matrixLogoutBtn" class="secondary" style="display:none">Logout</button>
+    </div>
+    <div id="matrixStatus" class="status" style="margin-top: 8px; display: none;"></div>
+    
+    <div class="controls" style="margin-top: 16px;">
+      <label>Chat Refresh Interval (seconds)</label>
+      <input id="matrixRefreshInterval" type="number" min="1" max="60" value="3" placeholder="3" />
+      <small style="color: var(--text-muted);">How often to refresh chat messages (1-60 seconds)</small>
+    </div>
+  </section>
+  
+  <section class="card">
+    <h3>Matrix Chat Information</h3>
+    <div class="command-help">
+      <p><strong>Support user/bot on MATRIX Chat:</strong> @disruptarianradio:matrix.org</p>
+      <p><strong>Server:</strong> matrix.org</p>
+      <p><strong>Channel:</strong> #airwavesupport:matrix.org</p>
+      <p><strong>Toll Free:</strong> +1 (888) 264-6790</p>
+      <p><strong>Website:</strong> spunwebtechnology.com</p>
+      <p><strong>Email:</strong> support@spunwebtechnology.com</p>
+      
+      <hr style="margin: 16px 0; border: none; border-top: 1px solid var(--border);">
+      
+      <p><strong>Matrix Chat Features:</strong></p>
+      <ul>
+        <li><strong>Decentralized:</strong> No single point of failure</li>
+        <li><strong>End-to-End Encryption:</strong> Secure messaging</li>
+        <li><strong>Cross-Platform:</strong> Works on all devices</li>
+        <li><strong>Room Types:</strong> Public, private, and encrypted rooms</li>
+        <li><strong>File Sharing:</strong> Images, documents, and more</li>
+      </ul>
+      
+      <p><strong>Recommended rooms:</strong></p>
+      <ul>
+        <li><code>#airwavesupport:matrix.org</code> - Plugin Support From AirwaveAutomator</li>
+        <li><code>#disruptiverequests:matrix.org</code> - Radio Chatbot Demonstration for Matrix chat rooms</li>
+      </ul>
+      
+      <p><strong>Popular Matrix Rooms:</strong></p>
+      <ul>
+        <li><code>#matrix:matrix.org</code> - Official Matrix room</li>
+        <li><code>#general:matrix.org</code> - General discussion</li>
+        <li><code>#help:matrix.org</code> - Help and support</li>
+      </ul>
+      
+      <p><strong>Getting Started:</strong></p>
+      <ul>
+        <li>Select a homeserver from the dropdown</li>
+        <li>Create an account or use existing credentials</li>
+        <li>Login to access Matrix chat</li>
+        <li>Join rooms using the Matrix Chat page</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- Invisible global audio element -->
+<audio id="globalAudio" style="display: none;"></audio>
+
+<script src="options.js"></script>
+</body>
+</html>
